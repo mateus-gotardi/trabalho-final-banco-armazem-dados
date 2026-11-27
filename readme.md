@@ -40,19 +40,19 @@
 
 ## 3. Passo a Passo para Reprodução
 
-1. **Obtenção dos artefatos:** Clonar este repositório (ou baixar os arquivos versionados), os 5 arquivos CSV estão no repositório, ou podem ser baixados da fonte oficial (kaggle)
-2. **Upload no Hop Web:** Acessar `rafaelgross.com.br/etl` com a conta Google, abrir **Meus arquivos** (`${PROJECT_HOME}`) e enviar os 5 arquivos `.csv` da Olist junto com o script `elt_olist.sql`.
-3. **Criação das tabelas de Staging:** No menu **Database** $\rightarrow$ `banco` $\rightarrow$ `etl_aluno[NN]` $\rightarrow$ **New SQL editor**, executar o bloco DDL de criação das 5 tabelas de staging (`stg_olist_orders`, `stg_olist_order_items`, `stg_olist_products`, `stg_olist_customers`, `stg_olist_sellers`) (criar tabelas.sql).
+1. **Obtenção dos artefatos:** Clonar este repositório (ou baixar os arquivos versionados) e obter os 5 arquivos `.csv` diretamente no Kaggle pelo link oficial.
+2. **Upload no Hop Web:** Acessar `rafaelgross.com.br/etl` com a conta Google, abrir **Meus arquivos** (`${PROJECT_HOME}`) e enviar os 5 arquivos `.csv` da Olist (`olist_orders_dataset.csv`, `olist_order_items_dataset.csv`, `olist_products_dataset.csv`, `olist_customers_dataset.csv` e `olist_sellers_dataset.csv`) junto com o script `elt_olist.sql`.
+3. **Criação das tabelas de Staging:** No menu **Database** $\rightarrow$ `banco` $\rightarrow$ `etl_aluno[NN]` $\rightarrow$ **New SQL editor**, executar o script `cria tabelas stage.sql` para criar as 5 tabelas de staging (`stg_olist_orders`, `stg_olist_order_items`, `stg_olist_products`, `stg_olist_customers`, `stg_olist_sellers`).
 4. **Execução das Pipelines de Staging (`.hpl`):** Cada pipeline lê o respectivo CSV via *CSV file input* (com `UTF-8`, separador `,`, aspas `"` e `Trim type = both`) e grava na tabela de staging correspondente via *Table output* com **Truncate table** ativado:
    * `stg_orders.hpl` $\rightarrow$ `stg_olist_orders`
-   * `stg_items.hpl` $\rightarrow$ `stg_olist_order_items`
+   * `stg_order_itens.hpl` $\rightarrow$ `stg_olist_order_items`
    * `stg_products.hpl` $\rightarrow$ `stg_olist_products`
-   * `stg_customers.hpl` $\rightarrow$ `stg_olist_customers`
+   * `stg_costumers.hpl` $\rightarrow$ `stg_olist_customers`
    * `stg_sellers.hpl` $\rightarrow$ `stg_olist_sellers`
 5. **Transformação e Carga do DW (`elt_olist.sql`):** O script SQL recria as tabelas dimensionais e a fato com chaves primárias e estrangeiras ativas, padroniza strings (`UPPER`, `TRIM`, substituição de `_` por espaço), converte categorias nulas em `'SEM CATEGORIA'`, deriva a macrorregião brasileira a partir da UF, gera a dimensão calendário e substitui as chaves naturais pelas chaves substitutas (`sk_*`) na `fato_venda_item`.
-6. **Orquestração via Workflow (`carga_dw_olist.hwf`):** Executar o workflow completo (`Start` $\rightarrow$ 5 pipelines de staging $\rightarrow$ ação `SQL` executando `${PROJECT_HOME}/elt_olist.sql` $\rightarrow$ `Success`).
+6. **Orquestração via Workflow (`workflow-etl.hwf`):** Executar o workflow completo (`Start` $\rightarrow$ 5 pipelines de staging $\rightarrow$ ação `SQL` executando `${PROJECT_HOME}/elt_olist.sql` $\rightarrow$ `Success`).
 7. **Conferência e Análise (`analise_olist.sql`):** Executar as consultas de auditoria de contagem e as 5 perguntas de negócio no editor de SQL.
-
+   
 ---
 
 ## 4. Conferência de Carga (Origem vs. Destino)
@@ -152,14 +152,18 @@ A consulta de conferência comprovou integridade total entre os itens de pedidos
 
 ## 7. Checklist de Artefatos no Repositório
 
-* [x] `README.md` (este documento, contendo passo a passo, dicionário de dados, interpretações e declaração de IA)
-* [x] `modelos/dw_olist.json` / `modelos/modelo_estrela.sql` + prints dos modelos Lógico e Conceitual (`rafaelgross.com.br/modelagem`)
-* [x] Pipelines de staging: `stg_orders.hpl`, `stg_items.hpl`, `stg_products.hpl`, `stg_customers.hpl`, `stg_sellers.hpl`
+* [x] `readme.md` (documentação completa com passo a passo, dicionário de dados, interpretações e declaração de IA)
+* [x] `modelos/dw_olist.json`, `modelos/modelo_estrela.sql` e `modelos/sobre.md` (modelagem dimensional gerada em `rafaelgross.com.br/modelagem`)
+* [x] `cria tabelas stage.sql` (DDL de criação das tabelas de staging)
+* [x] Pipelines de staging: `stg_orders.hpl`, `stg_order_itens.hpl`, `stg_products.hpl`, `stg_costumers.hpl`, `stg_sellers.hpl`
 * [x] Script ELT: `elt_olist.sql`
-* [x] Workflow orquestrador: `carga_dw_olist.hwf`
+* [x] Workflow orquestrador: `workflow-etl.hwf`
 * [x] Script de análise: `analise_olist.sql`
-* [x] Pasta `evidencias/` com prints do workflow executado com sucesso, aba *Metrics* das pipelines e resultados das consultas SQL
-
+* [x] Pasta `evidencias/` contendo:
+  * Diagramas: `DER dw-e-commerce-olist.png` e `MER dw-e-commerce-olist.png`
+  * Execução do workflow e logs: `workflow-success.png`, `workflow.log` e logs das pipelines (`stg_costumers.log`, `stg_order_itens.log`, `stg_orders.log`, `stg_products.log`, `stg_sellers.log`)
+  * Auditoria e resultados SQL: `Tabelas.png`, `Conferência contagem.png` e `Pergunta 1.png` a `Pergunta 5.png`
+  
 ---
 
 ## 8. Declaração de Uso de Inteligência Artificial
