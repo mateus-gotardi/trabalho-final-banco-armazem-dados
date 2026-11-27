@@ -1,0 +1,8 @@
+2026/11/27 21:52:53 [Basic]    stg_costumers - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/11/27 21:52:53 [Basic]    stg_costumers - Execution started for pipeline [stg_costumers]
+2026/11/27 21:52:53 [Basic]    costumers table.0 - Connected to database [banco] (commit=1000)
+2026/11/27 21:52:54 [Basic]    costumers csv.0 - Header row skipped in file '/projetos/olist_customers_dataset.csv'
+2026/11/27 21:52:57 [Basic]    costumers csv.0 - Finished processing (I=99442, O=0, R=0, W=99441, U=0, E=0)
+2026/11/27 21:52:57 [Basic]    costumers table.0 - Finished processing (I=0, O=99441, R=99441, W=99441, U=0, E=0)
+2026/11/27 21:52:57 [Basic]    stg_costumers - Pipeline duration : 4.094 seconds [  4.094" ]
+2026/11/27 21:52:57 [Basic]    stg_costumers - Execution finished on a local pipeline engine with run configuration 'local'

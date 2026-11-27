@@ -1,0 +1,64 @@
+2026/11/27 21:49:51 [Basic]    workflow-etl - Start of workflow execution
+2026/11/27 21:49:51 [Basic]    workflow-etl - Starting action [Start]
+2026/11/27 21:49:51 [Basic]    workflow-etl - Finished action [Start] (result=[true])
+2026/11/27 21:49:51 [Basic]    workflow-etl - Starting action [stg_orders.hpl]
+2026/11/27 21:49:51 [Basic]    stg_orders.hpl - Using run configuration [local]
+2026/11/27 21:49:51 [Basic]    stg_orders - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/11/27 21:49:51 [Basic]    stg_orders - Execution started for pipeline [stg_orders]
+2026/11/27 21:49:51 [Basic]    orders table.0 - Connected to database [banco] (commit=1000)
+2026/11/27 21:49:51 [Basic]    orders csv.0 - Header row skipped in file '/projetos/olist_orders_dataset.csv'
+2026/11/27 21:49:59 [Basic]    orders csv.0 - Finished processing (I=99442, O=0, R=0, W=99441, U=0, E=0)
+2026/11/27 21:50:00 [Basic]    orders table.0 - Finished processing (I=0, O=99441, R=99441, W=99441, U=0, E=0)
+2026/11/27 21:50:00 [Basic]    stg_orders - Pipeline duration : 9.19 seconds [  9.190" ]
+2026/11/27 21:50:00 [Basic]    stg_orders - Execution finished on a local pipeline engine with run configuration 'local'
+2026/11/27 21:50:00 [Basic]    workflow-etl - Finished action [stg_orders.hpl] (result=[true])
+2026/11/27 21:50:00 [Basic]    workflow-etl - Starting action [stg_order_itens.hpl]
+2026/11/27 21:50:00 [Basic]    stg_order_itens.hpl - Using run configuration [local]
+2026/11/27 21:50:00 [Basic]    stg_order_itens - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/11/27 21:50:00 [Basic]    stg_order_itens - Execution started for pipeline [stg_order_itens]
+2026/11/27 21:50:00 [Basic]    Order itens table.0 - Connected to database [banco] (commit=1000)
+2026/11/27 21:50:00 [Basic]    orders itens csv.0 - Header row skipped in file '/projetos/olist_order_items_dataset.csv'
+2026/11/27 21:50:12 [Basic]    orders itens csv.0 - Finished processing (I=112651, O=0, R=0, W=112650, U=0, E=0)
+2026/11/27 21:50:13 [Basic]    Order itens table.0 - Finished processing (I=0, O=112650, R=112650, W=112650, U=0, E=0)
+2026/11/27 21:50:13 [Basic]    stg_order_itens - Pipeline duration : 12.296 seconds [ 12.296" ]
+2026/11/27 21:50:13 [Basic]    stg_order_itens - Execution finished on a local pipeline engine with run configuration 'local'
+2026/11/27 21:50:13 [Basic]    workflow-etl - Finished action [stg_order_itens.hpl] (result=[true])
+2026/11/27 21:50:13 [Basic]    workflow-etl - Starting action [stg_products.hpl]
+2026/11/27 21:50:13 [Basic]    stg_products.hpl - Using run configuration [local]
+2026/11/27 21:50:13 [Basic]    stg_products - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/11/27 21:50:13 [Basic]    stg_products - Execution started for pipeline [stg_products]
+2026/11/27 21:50:13 [Basic]    products table.0 - Connected to database [banco] (commit=1000)
+2026/11/27 21:50:13 [Basic]    products csv.0 - Header row skipped in file '/projetos/olist_products_dataset.csv'
+2026/11/27 21:50:14 [Basic]    products csv.0 - Finished processing (I=32952, O=0, R=0, W=32951, U=0, E=0)
+2026/11/27 21:50:14 [Basic]    products table.0 - Finished processing (I=0, O=32951, R=32951, W=32951, U=0, E=0)
+2026/11/27 21:50:14 [Basic]    stg_products - Pipeline duration : 1.487 seconds [  1.487" ]
+2026/11/27 21:50:14 [Basic]    stg_products - Execution finished on a local pipeline engine with run configuration 'local'
+2026/11/27 21:50:14 [Basic]    workflow-etl - Finished action [stg_products.hpl] (result=[true])
+2026/11/27 21:50:14 [Basic]    workflow-etl - Starting action [stg_costumers.hpl]
+2026/11/27 21:50:14 [Basic]    stg_costumers.hpl - Using run configuration [local]
+2026/11/27 21:50:14 [Basic]    stg_costumers - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/11/27 21:50:14 [Basic]    stg_costumers - Execution started for pipeline [stg_costumers]
+2026/11/27 21:50:14 [Basic]    costumers table.0 - Connected to database [banco] (commit=1000)
+2026/11/27 21:50:14 [Basic]    costumers csv.0 - Header row skipped in file '/projetos/olist_customers_dataset.csv'
+2026/11/27 21:50:20 [Basic]    costumers csv.0 - Finished processing (I=99442, O=0, R=0, W=99441, U=0, E=0)
+2026/11/27 21:50:20 [Basic]    costumers table.0 - Finished processing (I=0, O=99441, R=99441, W=99441, U=0, E=0)
+2026/11/27 21:50:20 [Basic]    stg_costumers - Pipeline duration : 6.148 seconds [  6.148" ]
+2026/11/27 21:50:20 [Basic]    stg_costumers - Execution finished on a local pipeline engine with run configuration 'local'
+2026/11/27 21:50:20 [Basic]    workflow-etl - Finished action [stg_costumers.hpl] (result=[true])
+2026/11/27 21:50:20 [Basic]    workflow-etl - Starting action [stg_sellers.hpl]
+2026/11/27 21:50:20 [Basic]    stg_sellers.hpl - Using run configuration [local]
+2026/11/27 21:50:20 [Basic]    stg_sellers - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/11/27 21:50:20 [Basic]    stg_sellers - Execution started for pipeline [stg_sellers]
+2026/11/27 21:50:21 [Basic]    sellers table out.0 - Connected to database [banco] (commit=1000)
+2026/11/27 21:50:21 [Basic]    olist_sellers_dataset.0 - Header row skipped in file '/projetos/olist_sellers_dataset.csv'
+2026/11/27 21:50:21 [Basic]    olist_sellers_dataset.0 - Finished processing (I=3096, O=0, R=0, W=3095, U=0, E=0)
+2026/11/27 21:50:21 [Basic]    sellers table out.0 - Finished processing (I=0, O=3095, R=3095, W=3095, U=0, E=0)
+2026/11/27 21:50:21 [Basic]    stg_sellers - Pipeline duration : 0.314 seconds [  0.314" ]
+2026/11/27 21:50:21 [Basic]    stg_sellers - Execution finished on a local pipeline engine with run configuration 'local'
+2026/11/27 21:50:21 [Basic]    workflow-etl - Finished action [stg_sellers.hpl] (result=[true])
+2026/11/27 21:50:21 [Basic]    workflow-etl - Starting action [elt_olist.sql]
+2026/11/27 21:50:53 [Basic]    workflow-etl - Finished action [elt_olist.sql] (result=[true])
+2026/11/27 21:50:53 [Basic]    workflow-etl - Starting action [Success]
+2026/11/27 21:50:53 [Basic]    workflow-etl - Finished action [Success] (result=[true])
+2026/11/27 21:50:53 [Basic]    workflow-etl - Workflow execution finished
+2026/11/27 21:50:53 [Basic]    workflow-etl - Workflow duration : 61.843 seconds [  1'  1.843" ]

@@ -1,0 +1,8 @@
+2026/11/27 21:54:46 [Basic]    stg_order_itens - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/11/27 21:54:46 [Basic]    stg_order_itens - Execution started for pipeline [stg_order_itens]
+2026/11/27 21:54:46 [Basic]    Order itens table.0 - Connected to database [banco] (commit=1000)
+2026/11/27 21:54:47 [Basic]    orders itens csv.0 - Header row skipped in file '/projetos/olist_order_items_dataset.csv'
+2026/11/27 21:54:52 [Basic]    orders itens csv.0 - Finished processing (I=112651, O=0, R=0, W=112650, U=0, E=0)
+2026/11/27 21:54:53 [Basic]    Order itens table.0 - Finished processing (I=0, O=112650, R=112650, W=112650, U=0, E=0)
+2026/11/27 21:54:53 [Basic]    stg_order_itens - Pipeline duration : 6.275 seconds [  6.275" ]
+2026/11/27 21:54:53 [Basic]    stg_order_itens - Execution finished on a local pipeline engine with run configuration 'local'

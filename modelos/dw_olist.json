@@ -1,0 +1,1010 @@
+{
+  "versao": 1,
+  "titulo": "DW E-Commerce Olist - Projeto P2",
+  "conceitual": {
+    "nos": [
+      {
+        "id": "ent_olist_fato_conc",
+        "tipo": "entidade",
+        "x": 540,
+        "y": 280,
+        "nome": "FATO_VENDA_ITEM"
+      },
+      {
+        "id": "ent_olist_tempo_conc",
+        "tipo": "entidade",
+        "x": 160,
+        "y": 110,
+        "nome": "DIM_TEMPO"
+      },
+      {
+        "id": "ent_olist_produto_conc",
+        "tipo": "entidade",
+        "x": 920,
+        "y": 110,
+        "nome": "DIM_PRODUTO"
+      },
+      {
+        "id": "ent_olist_cliente_conc",
+        "tipo": "entidade",
+        "x": 160,
+        "y": 460,
+        "nome": "DIM_CLIENTE"
+      },
+      {
+        "id": "ent_olist_vendedor_conc",
+        "tipo": "entidade",
+        "x": 920,
+        "y": 460,
+        "nome": "DIM_VENDEDOR"
+      },
+      {
+        "id": "rel_olist_tempo",
+        "tipo": "relacionamento",
+        "x": 350,
+        "y": 195,
+        "nome": "ocorre_em"
+      },
+      {
+        "id": "rel_olist_produto",
+        "tipo": "relacionamento",
+        "x": 730,
+        "y": 195,
+        "nome": "contem_produto"
+      },
+      {
+        "id": "rel_olist_cliente",
+        "tipo": "relacionamento",
+        "x": 350,
+        "y": 370,
+        "nome": "comprado_por"
+      },
+      {
+        "id": "rel_olist_vendedor",
+        "tipo": "relacionamento",
+        "x": 730,
+        "y": 370,
+        "nome": "vendido_por"
+      },
+      {
+        "id": "atr_olist_order_id",
+        "tipo": "atributo",
+        "x": 450,
+        "y": 150,
+        "nome": "Order_id",
+        "chave": true,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_item_id",
+        "tipo": "atributo",
+        "x": 520,
+        "y": 60,
+        "nome": "Order_item_id",
+        "chave": true,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_qtd",
+        "tipo": "atributo",
+        "x": 650,
+        "y": 120,
+        "nome": "Quantidade",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_val_prod",
+        "tipo": "atributo",
+        "x": 440,
+        "y": 450,
+        "nome": "Valor_produto",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_val_frete",
+        "tipo": "atributo",
+        "x": 560,
+        "y": 500,
+        "nome": "Valor_frete",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_val_total",
+        "tipo": "atributo",
+        "x": 640,
+        "y": 440,
+        "nome": "Valor_total_item",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": true,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_sk_tempo",
+        "tipo": "atributo",
+        "x": 30,
+        "y": 30,
+        "nome": "Sk_tempo",
+        "chave": true,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_data",
+        "tipo": "atributo",
+        "x": 160,
+        "y": -10,
+        "nome": "Data",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_mes",
+        "tipo": "atributo",
+        "x": 280,
+        "y": 20,
+        "nome": "Mes",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_trimestre",
+        "tipo": "atributo",
+        "x": -30,
+        "y": 120,
+        "nome": "Trimestre",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_ano",
+        "tipo": "atributo",
+        "x": 30,
+        "y": 210,
+        "nome": "Ano",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_dia_sem",
+        "tipo": "atributo",
+        "x": 180,
+        "y": 240,
+        "nome": "Dia_semana",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_sk_prod",
+        "tipo": "atributo",
+        "x": 830,
+        "y": 10,
+        "nome": "Sk_produto",
+        "chave": true,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_prod_id",
+        "tipo": "atributo",
+        "x": 980,
+        "y": -10,
+        "nome": "Product_id",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_categoria",
+        "tipo": "atributo",
+        "x": 1090,
+        "y": 140,
+        "nome": "Categoria",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_sk_cli",
+        "tipo": "atributo",
+        "x": 30,
+        "y": 370,
+        "nome": "Sk_cliente",
+        "chave": true,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_cust_id",
+        "tipo": "atributo",
+        "x": 0,
+        "y": 480,
+        "nome": "Customer_id",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_cli_cid",
+        "tipo": "atributo",
+        "x": 50,
+        "y": 560,
+        "nome": "Cidade",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_cli_uf",
+        "tipo": "atributo",
+        "x": 170,
+        "y": 590,
+        "nome": "UF",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_cli_reg",
+        "tipo": "atributo",
+        "x": 330,
+        "y": 570,
+        "nome": "Regiao",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_sk_vend",
+        "tipo": "atributo",
+        "x": 1030,
+        "y": 390,
+        "nome": "Sk_vendedor",
+        "chave": true,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_sell_id",
+        "tipo": "atributo",
+        "x": 1080,
+        "y": 490,
+        "nome": "Seller_id",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_vend_cid",
+        "tipo": "atributo",
+        "x": 1040,
+        "y": 560,
+        "nome": "Cidade",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_vend_uf",
+        "tipo": "atributo",
+        "x": 880,
+        "y": 560,
+        "nome": "UF",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      },
+      {
+        "id": "atr_olist_vend_reg",
+        "tipo": "atributo",
+        "x": 760,
+        "y": 550,
+        "nome": "Regiao",
+        "chave": false,
+        "parcial": false,
+        "multivalorado": false,
+        "derivado": false,
+        "opcional": false
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "lig_ol_1",
+        "de": "ent_olist_fato_conc",
+        "para": "atr_olist_order_id",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_2",
+        "de": "ent_olist_fato_conc",
+        "para": "atr_olist_item_id",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_3",
+        "de": "ent_olist_fato_conc",
+        "para": "atr_olist_qtd",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_4",
+        "de": "ent_olist_fato_conc",
+        "para": "atr_olist_val_prod",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_5",
+        "de": "ent_olist_fato_conc",
+        "para": "atr_olist_val_frete",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_6",
+        "de": "ent_olist_fato_conc",
+        "para": "atr_olist_val_total",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_7",
+        "de": "ent_olist_tempo_conc",
+        "para": "atr_olist_sk_tempo",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_8",
+        "de": "ent_olist_tempo_conc",
+        "para": "atr_olist_data",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_9",
+        "de": "ent_olist_tempo_conc",
+        "para": "atr_olist_mes",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_10",
+        "de": "ent_olist_tempo_conc",
+        "para": "atr_olist_trimestre",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_11",
+        "de": "ent_olist_tempo_conc",
+        "para": "atr_olist_ano",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_12",
+        "de": "ent_olist_tempo_conc",
+        "para": "atr_olist_dia_sem",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_13",
+        "de": "ent_olist_produto_conc",
+        "para": "atr_olist_sk_prod",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_14",
+        "de": "ent_olist_produto_conc",
+        "para": "atr_olist_prod_id",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_15",
+        "de": "ent_olist_produto_conc",
+        "para": "atr_olist_categoria",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_16",
+        "de": "ent_olist_cliente_conc",
+        "para": "atr_olist_sk_cli",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_17",
+        "de": "ent_olist_cliente_conc",
+        "para": "atr_olist_cust_id",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_18",
+        "de": "ent_olist_cliente_conc",
+        "para": "atr_olist_cli_cid",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_19",
+        "de": "ent_olist_cliente_conc",
+        "para": "atr_olist_cli_uf",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_20",
+        "de": "ent_olist_cliente_conc",
+        "para": "atr_olist_cli_reg",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_21",
+        "de": "ent_olist_vendedor_conc",
+        "para": "atr_olist_sk_vend",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_22",
+        "de": "ent_olist_vendedor_conc",
+        "para": "atr_olist_sell_id",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_23",
+        "de": "ent_olist_vendedor_conc",
+        "para": "atr_olist_vend_cid",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_24",
+        "de": "ent_olist_vendedor_conc",
+        "para": "atr_olist_vend_uf",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_25",
+        "de": "ent_olist_vendedor_conc",
+        "para": "atr_olist_vend_reg",
+        "cardinalidade": "",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_26",
+        "de": "ent_olist_fato_conc",
+        "para": "rel_olist_tempo",
+        "cardinalidade": "1,n",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_27",
+        "de": "rel_olist_tempo",
+        "para": "ent_olist_tempo_conc",
+        "cardinalidade": "1,1",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_28",
+        "de": "ent_olist_fato_conc",
+        "para": "rel_olist_produto",
+        "cardinalidade": "1,n",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_29",
+        "de": "rel_olist_produto",
+        "para": "ent_olist_produto_conc",
+        "cardinalidade": "1,1",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_30",
+        "de": "ent_olist_fato_conc",
+        "para": "rel_olist_cliente",
+        "cardinalidade": "1,n",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_31",
+        "de": "rel_olist_cliente",
+        "para": "ent_olist_cliente_conc",
+        "cardinalidade": "1,1",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_32",
+        "de": "ent_olist_fato_conc",
+        "para": "rel_olist_vendedor",
+        "cardinalidade": "1,n",
+        "rotulo": ""
+      },
+      {
+        "id": "lig_ol_33",
+        "de": "rel_olist_vendedor",
+        "para": "ent_olist_vendedor_conc",
+        "cardinalidade": "1,1",
+        "rotulo": ""
+      }
+    ]
+  },
+  "logico": {
+    "tabelas": [
+      {
+        "id": "tab_fato_venda_item",
+        "x": 520,
+        "y": 230,
+        "nome": "fato_venda_item",
+        "colunas": [
+          {
+            "id": "col_fvi_order_id",
+            "nome": "order_id",
+            "tipo": "VARCHAR(40)",
+            "pk": true,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_fvi_item_id",
+            "nome": "order_item_id",
+            "tipo": "INT",
+            "pk": true,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_fvi_sk_tempo",
+            "nome": "sk_tempo",
+            "tipo": "INT",
+            "pk": false,
+            "fk": true,
+            "nulo": false,
+            "unico": false,
+            "ref": {
+              "tabela": "tab_dim_tempo_ol",
+              "coluna": "col_dt_sk_tempo"
+            }
+          },
+          {
+            "id": "col_fvi_sk_produto",
+            "nome": "sk_produto",
+            "tipo": "INT",
+            "pk": false,
+            "fk": true,
+            "nulo": false,
+            "unico": false,
+            "ref": {
+              "tabela": "tab_dim_produto_ol",
+              "coluna": "col_dp_sk_produto"
+            }
+          },
+          {
+            "id": "col_fvi_sk_cliente",
+            "nome": "sk_cliente",
+            "tipo": "INT",
+            "pk": false,
+            "fk": true,
+            "nulo": false,
+            "unico": false,
+            "ref": {
+              "tabela": "tab_dim_cliente_ol",
+              "coluna": "col_dc_sk_cliente"
+            }
+          },
+          {
+            "id": "col_fvi_sk_vendedor",
+            "nome": "sk_vendedor",
+            "tipo": "INT",
+            "pk": false,
+            "fk": true,
+            "nulo": false,
+            "unico": false,
+            "ref": {
+              "tabela": "tab_dim_vendedor_ol",
+              "coluna": "col_dv_sk_vendedor"
+            }
+          },
+          {
+            "id": "col_fvi_qtd",
+            "nome": "quantidade",
+            "tipo": "INT",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_fvi_val_prod",
+            "nome": "valor_produto",
+            "tipo": "DECIMAL(10,2)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_fvi_val_frete",
+            "nome": "valor_frete",
+            "tipo": "DECIMAL(10,2)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_fvi_val_total",
+            "nome": "valor_total_item",
+            "tipo": "DECIMAL(10,2)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          }
+        ]
+      },
+      {
+        "id": "tab_dim_tempo_ol",
+        "x": 140,
+        "y": 50,
+        "nome": "dim_tempo",
+        "colunas": [
+          {
+            "id": "col_dt_sk_tempo",
+            "nome": "sk_tempo",
+            "tipo": "INT",
+            "pk": true,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dt_data",
+            "nome": "data",
+            "tipo": "DATE",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": true,
+            "ref": null
+          },
+          {
+            "id": "col_dt_dia",
+            "nome": "dia",
+            "tipo": "TINYINT",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dt_mes",
+            "nome": "mes",
+            "tipo": "TINYINT",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dt_nome_mes",
+            "nome": "nome_mes",
+            "tipo": "VARCHAR(15)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dt_trimestre",
+            "nome": "trimestre",
+            "tipo": "TINYINT",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dt_ano",
+            "nome": "ano",
+            "tipo": "SMALLINT",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dt_dia_semana",
+            "nome": "dia_semana",
+            "tipo": "VARCHAR(15)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dt_fim_semana",
+            "nome": "fim_de_semana",
+            "tipo": "CHAR(3)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          }
+        ]
+      },
+      {
+        "id": "tab_dim_produto_ol",
+        "x": 920,
+        "y": 50,
+        "nome": "dim_produto",
+        "colunas": [
+          {
+            "id": "col_dp_sk_produto",
+            "nome": "sk_produto",
+            "tipo": "INT",
+            "pk": true,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dp_product_id",
+            "nome": "product_id",
+            "tipo": "VARCHAR(40)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": true,
+            "ref": null
+          },
+          {
+            "id": "col_dp_categoria",
+            "nome": "categoria",
+            "tipo": "VARCHAR(80)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          }
+        ]
+      },
+      {
+        "id": "tab_dim_cliente_ol",
+        "x": 140,
+        "y": 430,
+        "nome": "dim_cliente",
+        "colunas": [
+          {
+            "id": "col_dc_sk_cliente",
+            "nome": "sk_cliente",
+            "tipo": "INT",
+            "pk": true,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dc_customer_id",
+            "nome": "customer_id",
+            "tipo": "VARCHAR(40)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": true,
+            "ref": null
+          },
+          {
+            "id": "col_dc_cidade",
+            "nome": "cidade",
+            "tipo": "VARCHAR(80)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dc_uf",
+            "nome": "uf",
+            "tipo": "CHAR(2)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dc_regiao",
+            "nome": "regiao",
+            "tipo": "VARCHAR(15)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          }
+        ]
+      },
+      {
+        "id": "tab_dim_vendedor_ol",
+        "x": 920,
+        "y": 430,
+        "nome": "dim_vendedor",
+        "colunas": [
+          {
+            "id": "col_dv_sk_vendedor",
+            "nome": "sk_vendedor",
+            "tipo": "INT",
+            "pk": true,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dv_seller_id",
+            "nome": "seller_id",
+            "tipo": "VARCHAR(40)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": true,
+            "ref": null
+          },
+          {
+            "id": "col_dv_cidade",
+            "nome": "cidade",
+            "tipo": "VARCHAR(80)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dv_uf",
+            "nome": "uf",
+            "tipo": "CHAR(2)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          },
+          {
+            "id": "col_dv_regiao",
+            "nome": "regiao",
+            "tipo": "VARCHAR(15)",
+            "pk": false,
+            "fk": false,
+            "nulo": false,
+            "unico": false,
+            "ref": null
+          }
+        ]
+      }
+    ],
+    "ligacoes": [
+      {
+        "id": "lig_ol_log_tempo",
+        "deTabela": "tab_fato_venda_item",
+        "deColuna": "col_fvi_sk_tempo",
+        "paraTabela": "tab_dim_tempo_ol",
+        "paraColuna": "col_dt_sk_tempo"
+      },
+      {
+        "id": "lig_ol_log_produto",
+        "deTabela": "tab_fato_venda_item",
+        "deColuna": "col_fvi_sk_produto",
+        "paraTabela": "tab_dim_produto_ol",
+        "paraColuna": "col_dp_sk_produto"
+      },
+      {
+        "id": "lig_ol_log_cliente",
+        "deTabela": "tab_fato_venda_item",
+        "deColuna": "col_fvi_sk_cliente",
+        "paraTabela": "tab_dim_cliente_ol",
+        "paraColuna": "col_dc_sk_cliente"
+      },
+      {
+        "id": "lig_ol_log_vendedor",
+        "deTabela": "tab_fato_venda_item",
+        "deColuna": "col_fvi_sk_vendedor",
+        "paraTabela": "tab_dim_vendedor_ol",
+        "paraColuna": "col_dv_sk_vendedor"
+      }
+    ]
+  }
+}
